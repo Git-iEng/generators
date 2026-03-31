@@ -44,7 +44,6 @@ CSRF_TRUSTED_ORIGINS = ["https://*.ieng.tech"]
 
 
 # Application definition
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',

@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-tpzqxw&&@03wq2yzgf!gzh6u2=044s2j+_!#jioe(#f^6%quzo'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True  # keep false on server, true locally if needed
+DEBUG = False  # keep false on server, true locally if needed
 
 if DEBUG:
     SECURE_SSL_REDIRECT = False
@@ -58,7 +58,6 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
-
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -96,7 +95,6 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -158,11 +156,11 @@ EMAIL_HOST_PASSWORD = 'test@iEng'  # Your email password
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 CONTACT_RECIPIENTS = [
     "shila@iengaust.com.au",
-   "test@ieng.tech",
-   "enquiries@iengaust.com.au",
+    "amar@iengaust.com.au",
+    "kushankur@iengaust.com.au"
 ]
-CONTACT_RECIPIENTS = [  
-"shila@iengaust.com.au","test@ieng.tech","enquiries@iengaust.com.au"]
+CONTACT_RECIPIENTS = ["shila@iengaust.com.au","amar@iengaust.com.au", "kushankur@iengaust.com.au"]
+
 DEMO_RECIPIENTS = CONTACT_RECIPIENTS
 
 # CONTACT_EMAIL = 'diksha@iengaust.com.au'
@@ -175,3 +173,6 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 # CSRF_COOKIE_SECURE = True
 # SESSION_COOKIE_SECURE = True
 # SECURE_SSL_REDIRECT = True
+
+RECAPTCHA_SITE_KEY = "6LdJgJgsAAAAACrJJ-nuo1Iw2sBxiKpTWADZ5stZ"
+RECAPTCHA_SECRET_KEY = "6LdJgJgsAAAAAMtKmtGv8pLZ3y7pvxV0UAe7Sx10"

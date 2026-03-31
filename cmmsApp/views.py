@@ -11,6 +11,9 @@ from django.views.decorators.http import require_POST
 from django.core import signing
 from django.contrib.staticfiles.storage import staticfiles_storage
 from django.contrib.staticfiles import finders
+import requests
+from django.conf import settings
+
 
 from threading import Thread
 from pathlib import Path
@@ -31,10 +34,6 @@ def _static_abs_path(relpath: str) -> str | None:
     return finders.find(relpath)
 
 
-
-
-
-# ---------- Email helpers ----------
 # ---------- Email helpers ----------
 def _send_email(subject: str, text_body: str, html_body: str | None, recipients: list[str] | None):
     """Low-level sender used by async wrappers."""
@@ -76,6 +75,11 @@ def _send_contact_email_async(subject: str, text_body: str, html_body: str | Non
 def request_demo_view(request):
     if request.method != "POST":
         return redirect("/")
+
+    # CAPTCHA check
+    if not verify_recaptcha(request):
+        messages.error(request, "Please complete the CAPTCHA.")
+        return redirect(request.META.get("HTTP_REFERER", "/"))
 
     # detect ajax/fetch
 
@@ -161,18 +165,30 @@ def request_demo_view(request):
 
 
 def home(request):
-    return render(request, "index.html")
+    return render(request, "index.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
+
 
 
 def request_demo(request):
-    return render(request, "request_demo_modal.html")
+    return render(request, "request_demo_modal.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
 
 
 
 
-def contact(request):     return render(request, "contact.html")
 
-def about(request):       return render(request, "about.html")
+def contact(request):     
+    return render(request, "contact.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
+
+def about(request):       
+    return render(request, "about.html", {
+        "RECAPTCHA_SITE_KEY": settings.RECAPTCHA_SITE_KEY
+    })
 
 def sitemap(request):
     with staticfiles_storage.open("sitemap.xml") as f:
@@ -286,6 +302,12 @@ def contact_block_submit(request):
     """
     if request.method != "POST":
         return redirect(request.META.get("HTTP_REFERER", "/"))
+
+    # CAPTCHA check
+    if not verify_recaptcha(request):
+        messages.error(request, "Please complete the CAPTCHA.")
+        return redirect(request.META.get("HTTP_REFERER", "/"))
+
 
     name    = (request.POST.get("name")    or "").strip()
     email   = (request.POST.get("email")   or "").strip()
@@ -453,3 +475,25 @@ def download_file(request):
     resp = FileResponse(open(path, "rb"), content_type=ctype or "application/octet-stream")
     resp["Content-Disposition"] = f'attachment; filename="{name}"'
     return resp
+
+
+def verify_recaptcha(request):
+    captcha_response = (request.POST.get("g-recaptcha-response") or "").strip()
+    if not captcha_response:
+        print("reCAPTCHA failed: no captcha response")
+        return False
+    data = {
+        "secret": settings.RECAPTCHA_SECRET_KEY,
+        "response": captcha_response,
+    }
+    try:
+        response = requests.post(
+            "https://www.google.com/recaptcha/api/siteverify",
+            data=data,
+            timeout=10
+        )
+        result = response.json()
+        return result.get("success", False)
+    except requests.RequestException as e:
+        print("reCAPTCHA request error:", str(e))
+        return False

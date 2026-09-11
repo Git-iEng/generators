@@ -32,7 +32,7 @@ urlpatterns = [
         "api/contact/send-email-otp/",
         views.send_email_otp,
         name="send_email_otp"
-    ),
+    ),  
 
     # Called when user enters OTP and clicks "Verify OTP"
     path(

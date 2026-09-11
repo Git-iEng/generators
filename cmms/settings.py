@@ -500,7 +500,7 @@ RECAPTCHA_SITE_KEY = os.getenv(
 
 RECAPTCHA_SECRET_KEY = os.getenv(
     "RECAPTCHA_SECRET_KEY",
-    "6LdJgJgsAAAAAMtKmtGv8pLZ3y7pvxV0UAe7Sx10"
+    "6LdJgJgsAAAAAMtKmtGv8pLZ3y7pvxV0UAe7Sx10" 
 )
 
 

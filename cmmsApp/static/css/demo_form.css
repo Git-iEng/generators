@@ -1525,7 +1525,7 @@
 
 
   #demoForm
-  .form-captcha
+  .form-captcha  
   .g-recaptcha {
     transform:
       scale(0.88) !important;

@@ -2512,7 +2512,7 @@ const COUNTRIES = [
     "none";
 
 
-  verificationToken.value =
+  verificationToken.value =  
     "";
 
 

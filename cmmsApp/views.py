@@ -2312,7 +2312,7 @@ def verify_recaptcha(
     except requests.RequestException as e:
 
         print(
-            "reCAPTCHA request error:",
+            "reCAPTCHA request error:",   
             str(e)
         )
 
